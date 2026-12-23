@@ -9,16 +9,22 @@ from churn_utils import load_data, risk_category
 ROOT = Path(__file__).parent
 st.set_page_config(page_title="Customer Churn Prediction System", layout="wide")
 
+
 @st.cache_resource
 def load_model():
-    return (joblib.load(ROOT / "models/best_churn_model.joblib"),
-            joblib.load(ROOT / "models/model_metadata.joblib"))
+    return (
+        joblib.load(ROOT / "best_churn_model.joblib"),
+        joblib.load(ROOT / "model_metadata.joblib")
+    )
 
 @st.cache_data
 def load_tables():
-    return (load_data(ROOT / "data/telco_customer_churn.csv"),
-            pd.read_csv(ROOT / "reports/model_comparison.csv"),
-            pd.read_csv(ROOT / "reports/feature_importance.csv"))
+    return (
+        load_data(ROOT / "telco_customer_churn.csv"),
+        pd.read_csv(ROOT / "model_comparison.csv"),
+        pd.read_csv(ROOT / "feature_importance.csv")
+    )
+
 
 try:
     with st.spinner("Loading..."):
